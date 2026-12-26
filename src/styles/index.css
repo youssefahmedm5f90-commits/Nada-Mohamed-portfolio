@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './scene.css';
+@import './laptop.css';
+@import './projects.css';
+@import './book.css';
+@import './contact.css';
+
+/* Make the colour tokens available as Tailwind classes: bg-paper, text-ink, border-paper-line... */
+@theme inline {
+  --color-sky: var(--sky);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-pill: var(--pill);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: 'Archivo Black', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

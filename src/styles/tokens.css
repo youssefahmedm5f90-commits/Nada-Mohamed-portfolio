@@ -1,0 +1,37 @@
+/* Colours. Light first, then dark. Change a colour here and it changes everywhere. */
+:root {
+  --sky: #83bbde;
+  --paper: rgba(255, 250, 232, 0.8);
+  --paper-line: rgba(125, 28, 48, 0.22);
+  --pill: rgba(255, 250, 232, 0.82);
+  --ink: #2b1a1e;
+  --ink-soft: #5a4046;
+  --accent: #7d1c30; /* burgundy, from the flowers */
+  --accent-ink: #fff7ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --sky: #1d2b3c;
+    --paper: rgba(38, 18, 26, 0.76);
+    --paper-line: rgba(255, 214, 222, 0.22);
+    --pill: rgba(38, 18, 26, 0.78);
+    --ink: #fff1ea;
+    --ink-soft: #e9cfd2;
+    --accent: #f2a9b8;
+    --accent-ink: #2b1018;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --sky: #1d2b3c;
+  --paper: rgba(38, 18, 26, 0.76);
+  --paper-line: rgba(255, 214, 222, 0.22);
+  --pill: rgba(38, 18, 26, 0.78);
+  --ink: #fff1ea;
+  --ink-soft: #e9cfd2;
+  --accent: #f2a9b8;
+  --accent-ink: #2b1018;
+  color-scheme: dark;
+}
