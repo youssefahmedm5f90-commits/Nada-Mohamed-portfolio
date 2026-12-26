@@ -56,7 +56,7 @@ function BookStage({ mode }: { mode: BookMode }) {
         {BOOK_COPY.back}
       </button>
       <button type="button" className="view-back bk-reset" data-show={resting} onClick={resetPositions}>
-        ↺ Reset stickers &amp; photos
+        ↺ <span>Reset stickers &amp; photos</span>
       </button>
       <div className="bk-nav" data-show={resting}>
         <button type="button" aria-label={BOOK_COPY.prev} onClick={flip.prev} disabled={flip.cursor === 0}>

@@ -46,7 +46,7 @@ export const TWEEN = {
 } as const
 
 /** Stage point kept at screen centre on tall screens, where the scene is wider than the viewport. */
-export const PORTRAIT_FOCUS = { x: 820, y: 700 } as const
+export const PORTRAIT_FOCUS = { x: 700, y: 700 } as const
 
 /** Stage point at screen centre in the final shot on normal screens (a bit low, so the objects stay in view). */
 export const DEFAULT_FOCUS = { x: 960, y: 600 } as const

@@ -10,7 +10,7 @@ npm run preview    # serve the production build
 Needs Node 20+ (tested on 22).
 
 ## Stack
-React 19 · TypeScript · Vite · GSAP (+ @gsap/react, Observer) · Lenis (installed, for the long pages later) · Tailwind CSS v4 · Zustand · Fontsource (Archivo, Archivo Black, Caveat)
+React 19 · TypeScript · Vite · GSAP (+ @gsap/react, Observer) · Tailwind CSS v4 · Zustand · Fontsource (Archivo, Archivo Black, Caveat)
 
 ## Where to change what
 | I want to change... | Open |
@@ -23,7 +23,9 @@ React 19 · TypeScript · Vite · GSAP (+ @gsap/react, Observer) · Lenis (insta
 | Falling petals | `src/config/scene.ts` (`PETALS`) |
 | What happens when you click a section | `src/hooks/useOpenSection.ts` |
 | Header / headline card / buttons look | `src/components/ui/` |
-| The little app on the phone screen | `src/components/scene/PhoneScreenUi.tsx` |
+| Phone numbers, email, LinkedIn, Contact text | `src/config/contact.ts` |
+| About book content, photos, stickers | `src/config/aboutBook.ts` |
+| Projects | `src/config/projects.ts` |
 | The images | `public/assets/` (regenerate with `tools/process.py`) |
 
 ## Folder map
@@ -59,3 +61,10 @@ src/
 
 ## Images
 `tools/process.py <src_dir> <out_dir>` cleans edges, upscales and writes WebP. Put better upscaled sources in and re-run, then copy the output into `public/assets/`.
+
+## Before you deploy
+```bash
+npm run check     # typecheck + 65 tests + production build
+npm run preview   # click through it once on your phone (same Wi-Fi) before going live
+```
+Vercel: import the repo, framework "Vite", build `npm run build`, output `dist`. `vercel.json` already sets long caching for images and basic security headers.

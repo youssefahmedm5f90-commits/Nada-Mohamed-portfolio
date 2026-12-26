@@ -13,7 +13,13 @@ export function useViewDirector(viewport: Viewport) {
     if (!pending) return
     const { view, arrive } = useUiStore.getState()
     const { width, height } = sizeRef.current
-    const tl = runTransition(view, pending, width, height)
+    let tl: ReturnType<typeof runTransition> = null
+    try {
+      tl = runTransition(view, pending, width, height)
+    } catch (error) {
+      // A place that is not mounted yet (still loading): stay where we are instead of freezing.
+      console.warn('Transition skipped:', error)
+    }
     if (!tl) return arrive(view)
     tl.eventCallback('onComplete', () => arrive(pending))
     return () => {

@@ -213,3 +213,42 @@
   -webkit-mask-image: radial-gradient(ellipse 13% 5.5% at 22% 79%, #000 45%, transparent 100%);
   mask-image: radial-gradient(ellipse 13% 5.5% at 22% 79%, #000 45%, transparent 100%);
 }
+
+/* Phones in portrait: a hint that the meadow can be dragged sideways. Fades out on its own. */
+.pan-hint {
+  display: none;
+}
+@media (orientation: portrait) and (hover: none) {
+  .pan-hint {
+    position: fixed;
+    left: 50%;
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+    z-index: 4;
+    display: block;
+    margin: 0;
+    padding: 6px 16px 8px;
+    border: 1px solid var(--paper-line);
+    border-radius: 99px;
+    background: var(--pill);
+    color: var(--ink);
+    font: 500 20px/1 'Caveat', cursive;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+    animation: pan-hint 7s ease 1.2s both;
+  }
+  .pan-hint i {
+    display: inline-block;
+    font-style: normal;
+    color: var(--accent);
+  }
+}
+@keyframes pan-hint {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

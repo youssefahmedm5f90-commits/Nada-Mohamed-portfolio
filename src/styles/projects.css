@@ -348,3 +348,27 @@
     gap: 9px;
   }
 }
+
+/* Small phones: keep the words clear of the "scroll" hint. */
+@media (max-aspect-ratio: 19/20) and (max-height: 700px) {
+  .pj-stage {
+    padding-bottom: 64px;
+  }
+  .pj-title {
+    font-size: clamp(28px, min(10vw, 5.2vh), 44px);
+  }
+  .pj-note {
+    font-size: 22px;
+  }
+  .pj-desc {
+    font-size: 13px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pj-chip:nth-child(n + 4) {
+    display: none;
+  }
+}

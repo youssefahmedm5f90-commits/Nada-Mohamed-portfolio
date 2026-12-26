@@ -15,7 +15,7 @@ export function Header({ visible, onOpen }: Props) {
       }`}
     >
       <div className="flex flex-col rounded-2xl border border-paper-line bg-pill px-3.5 py-2 leading-none backdrop-blur-md">
-        <b className="font-display text-[15px] font-normal tracking-[0.01em] text-accent">
+        <b className="font-display text-[15px] max-[380px]:text-[13px] font-normal tracking-[0.01em] text-accent">
           {SITE.name}
         </b>
         <span className="mt-0.5 font-hand text-[17px] text-ink-soft max-md:hidden">{SITE.role}</span>
@@ -26,7 +26,7 @@ export function Header({ visible, onOpen }: Props) {
             key={section}
             type="button"
             onClick={() => onOpen(section)}
-            className="cursor-pointer rounded-full border border-paper-line bg-pill px-4 py-2 text-sm font-semibold text-ink backdrop-blur-md transition hover:-translate-y-px hover:bg-accent hover:text-accent-ink focus-visible:bg-accent focus-visible:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-md:px-3 max-md:py-1.5 max-md:text-[13px]"
+            className="cursor-pointer rounded-full border border-paper-line bg-pill px-4 py-2 text-sm font-semibold text-ink backdrop-blur-md transition hover:-translate-y-px hover:bg-accent hover:text-accent-ink focus-visible:bg-accent focus-visible:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-md:px-3 max-md:py-1.5 max-md:text-[13px] max-[380px]:px-2.5 max-[380px]:text-[12px]"
           >
             {SECTION_LABELS[section]}
           </button>

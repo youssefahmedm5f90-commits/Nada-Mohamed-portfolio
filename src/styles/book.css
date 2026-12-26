@@ -591,3 +591,12 @@
   left: auto;
   right: 16px;
 }
+
+@media (max-width: 520px) {
+  .view-back.bk-reset span {
+    display: none;
+  }
+  .view-back.bk-reset::after {
+    content: 'Reset';
+  }
+}

@@ -1,42 +1,65 @@
-import { useEffect } from 'react'
-import { BookScene } from './components/book/BookScene'
-import { NotebookScene } from './components/book/NotebookScene'
-import { LaptopScene } from './components/laptop/LaptopScene'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { HomeScene } from './components/home/HomeScene'
-import { ContactPage } from './components/contact/ContactPage'
-import { MistLayer } from './components/contact/MistLayer'
-import { ProjectsPage } from './components/projects/ProjectsPage'
-import { PROJECTS } from './config/projects'
+import { ITEMS } from './config/aboutBook'
 import { LAPTOP_SCENE } from './config/laptopScene'
 import { NOTEBOOK_SCENE } from './config/notebookScene'
-import { ITEMS } from './config/aboutBook'
+import { PROJECTS } from './config/projects'
 import { useViewDirector } from './hooks/useViewDirector'
 import { useViewport } from './hooks/useViewport'
 import { layerRef } from './lib/viewLayers'
 
-/** The meadow (Home), the close-ups (laptop, notebook, phone) and the pages inside them. */
+// Everything past the meadow is loaded in the background, after the first scene is up.
+const LaptopScene = lazy(() => import('./components/laptop/LaptopScene').then((m) => ({ default: m.LaptopScene })))
+const ProjectsPage = lazy(() => import('./components/projects/ProjectsPage').then((m) => ({ default: m.ProjectsPage })))
+const NotebookScene = lazy(() => import('./components/book/NotebookScene').then((m) => ({ default: m.NotebookScene })))
+const BookScene = lazy(() => import('./components/book/BookScene').then((m) => ({ default: m.BookScene })))
+const ContactPage = lazy(() => import('./components/contact/ContactPage').then((m) => ({ default: m.ContactPage })))
+const MistLayer = lazy(() => import('./components/contact/MistLayer').then((m) => ({ default: m.MistLayer })))
+
+/** The meadow (Home), the close-ups (laptop, notebook) and the pages inside them. */
 export default function App() {
   const viewport = useViewport()
   useViewDirector(viewport)
+  const [rest, setRest] = useState(false)
 
-  // Warm the cache so the next place never pops in.
+  // Once the meadow is on screen, mount the other places and warm their pictures (one at a time, so nothing stutters).
   useEffect(() => {
-    const urls = [LAPTOP_SCENE.src, NOTEBOOK_SCENE.src, '/assets/about/portrait.webp', ...PROJECTS.map((p) => p.image), ...ITEMS.flatMap((i) => (i.src ? [i.src] : []))]
-    const timer = window.setTimeout(() => urls.forEach((url) => (new Image().src = url)), 1500)
+    const timer = window.setTimeout(() => setRest(true), 1200)
     return () => window.clearTimeout(timer)
   }, [])
 
+  useEffect(() => {
+    if (!rest) return
+    const urls = [LAPTOP_SCENE.src, NOTEBOOK_SCENE.src, ...PROJECTS.map((p) => p.image), '/assets/about/portrait.webp', ...ITEMS.flatMap((i) => (i.src ? [i.src] : []))]
+    let index = 0
+    let timer = 0
+    const next = () => {
+      if (index >= urls.length) return
+      const img = new Image()
+      img.decoding = 'async'
+      img.src = urls[index++]
+      timer = window.setTimeout(next, 250)
+    }
+    timer = window.setTimeout(next, 600)
+    return () => window.clearTimeout(timer)
+  }, [rest])
+
   return (
-    <>
+    <ErrorBoundary>
       <div ref={layerRef('home')} className="view-layer">
         <HomeScene />
       </div>
-      <LaptopScene />
-      <ProjectsPage />
-      <NotebookScene />
-      <BookScene />
-      <ContactPage />
-      <MistLayer />
-    </>
+      {rest && (
+        <Suspense fallback={null}>
+          <LaptopScene />
+          <ProjectsPage />
+          <NotebookScene />
+          <BookScene />
+          <ContactPage />
+          <MistLayer />
+        </Suspense>
+      )}
+    </ErrorBoundary>
   )
 }

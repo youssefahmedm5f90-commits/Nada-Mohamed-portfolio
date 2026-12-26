@@ -7,6 +7,7 @@ import { CtaCard } from '../ui/CtaCard'
 import { Header } from '../ui/Header'
 import { HotspotTooltip } from '../ui/HotspotTooltip'
 import { Loader } from '../ui/Loader'
+import { PanHint } from '../ui/PanHint'
 import { ScrollCue } from '../ui/ScrollCue'
 import { Toast } from '../ui/Toast'
 
@@ -27,6 +28,7 @@ export function HomeScene() {
 
       <Header visible={atHome} onOpen={scene.openSection} />
       <CtaCard visible={atHome} onOpen={scene.openSection} />
+      <PanHint visible={atHome} />
       <ScrollCue visible={scene.phase === 'intro'} onClick={scene.zoomOut} />
       <HotspotTooltip anchor={scene.tooltip} screenWidth={scene.viewport.width} />
       <Toast />

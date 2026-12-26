@@ -12,6 +12,9 @@ import type { LayerKey } from './viewLayers'
  */
 const speed = () => (prefersReducedMotion() ? 0.01 : 1)
 
+/** Animated blur is the costliest thing here on phones, so it is lighter on small screens. */
+const blurPx = (px: number) => (window.innerWidth < 700 ? Math.max(2, Math.round(px * 0.45)) : px)
+
 function need(...keys: LayerKey[]) {
   return keys.map((key) => {
     const el = getLayer(key)
@@ -48,7 +51,7 @@ function homeToCloseup(kind: Closeup, width: number, height: number) {
   setCamera(stage, restingCamera(width, height, CFG[kind]))
   if (preview) gsap.set(preview, { opacity: 0, filter: 'blur(0px)' })
   gsap.set(layer, { autoAlpha: 0 })
-  gsap.set(cam, { scale: 1.55, rotate: 6, xPercent: -5, filter: 'blur(14px)', transformOrigin: '50% 50%' })
+  gsap.set(cam, { scale: 1.55, rotate: 6, xPercent: -5, filter: `blur(${blurPx(14)}px)`, transformOrigin: '50% 50%' })
   gsap.set(home, { transformOrigin: `${c.x}px ${c.y}px` })
 
   return gsap
@@ -68,7 +71,7 @@ function closeupToHome(kind: Closeup) {
 
   return gsap
     .timeline()
-    .to(cam, { scale: 1.55, rotate: 6, xPercent: -5, filter: 'blur(14px)', duration: 0.9 * k, ease: 'power2.in' }, 0)
+    .to(cam, { scale: 1.55, rotate: 6, xPercent: -5, filter: `blur(${blurPx(14)}px)`, duration: 0.9 * k, ease: 'power2.in' }, 0)
     .to(layer, { autoAlpha: 0, duration: 0.45 * k, ease: 'none' }, 0.45 * k)
     .to(home, { scale: 1, rotate: 0, duration: 1.3 * k, ease: 'power3.out' }, 0.35 * k)
     .set(home, { clearProps: 'transform' })
@@ -79,7 +82,7 @@ function closeupToHome(kind: Closeup) {
 function laptopToProjects(width: number, height: number) {
   const [laptop, stage, preview, projects] = need('laptop', 'laptopStage', 'laptopPreview', 'projects')
   const k = speed()
-  gsap.set(projects, { autoAlpha: 0, scale: 0.97, filter: 'blur(10px)' })
+  gsap.set(projects, { autoAlpha: 0, scale: 0.97, filter: `blur(${blurPx(10)}px)` })
   return gsap
     .timeline()
     .to(preview, { opacity: 1, filter: 'blur(0px)', duration: 0.6 * k, ease: 'power1.out' }, 0)
@@ -97,7 +100,7 @@ function projectsToLaptop(width: number, height: number) {
   setCamera(stage, screenCamera(width, height))
   return gsap
     .timeline()
-    .to(projects, { autoAlpha: 0, scale: 1.04, filter: 'blur(8px)', duration: 0.6 * k, ease: 'power2.in' }, 0)
+    .to(projects, { autoAlpha: 0, scale: 1.04, filter: `blur(${blurPx(8)}px)`, duration: 0.6 * k, ease: 'power2.in' }, 0)
     .to(stage, { ...restingCamera(width, height), duration: L.zoom * k, ease: 'power3.inOut' }, 0.2 * k)
     .to(preview, { opacity: 0, duration: 0.5 * k }, 0.9 * k)
     .set(projects, { clearProps: 'filter,transform' })
@@ -124,7 +127,7 @@ function notebookToBook(width: number, height: number) {
   return gsap
     .timeline()
     .to(book, { autoAlpha: 1, duration: 0.25 * k, ease: 'none' }, 0)
-    .to(cam, { filter: 'blur(9px) brightness(0.55)', duration: 1.2 * k, ease: 'power2.inOut' }, 0)
+    .to(cam, { filter: `blur(${blurPx(9)}px) brightness(0.55)`, duration: 1.2 * k, ease: 'power2.inOut' }, 0)
     .to(wrap, { x: 0, y: 0, scale: 1, rotate: 0, '--lift': 1, duration: 1.4 * k, ease: 'power3.inOut' }, 0)
 }
 
